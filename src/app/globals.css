@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+:root {
+  --color-midnight: #0A0A1A;
+  --color-charcoal: #1E1E2E;
+  --color-icy-cyan: #00E5FF;
+  --color-glowing-gold: #FFD700;
+  --color-white: #FFFFFF;
+  --color-danger: #FF3366;
+  --font-header: 'Press Start 2P', cursive;
+  --font-body: 'VT323', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-midnight);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(0, 229, 255, 0.05) 0%, transparent 50%),
+    linear-gradient(rgba(30, 30, 46, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 30, 46, 0.5) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 20px 20px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-header);
+  text-transform: uppercase;
+}
+
+.glowing-border {
+  border: 2px solid var(--color-icy-cyan);
+  box-shadow: 0 0 10px var(--color-icy-cyan), inset 0 0 10px var(--color-icy-cyan);
+}
+
+.glowing-border-gold {
+  border: 2px solid var(--color-glowing-gold);
+  box-shadow: 0 0 10px var(--color-glowing-gold), inset 0 0 10px var(--color-glowing-gold);
+}
+
+.glowing-text-cyan {
+  color: var(--color-icy-cyan);
+  text-shadow: 0 0 5px var(--color-icy-cyan);
+}
+
+.glowing-text-gold {
+  color: var(--color-glowing-gold);
+  text-shadow: 0 0 5px var(--color-glowing-gold);
+}
+
+.pixel-corners {
+  clip-path: polygon(
+    0 4px, 4px 4px, 4px 0,
+    calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+    4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)
+  );
+}
+
+/* Animations */
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 5px var(--color-icy-cyan), inset 0 0 5px var(--color-icy-cyan); }
+  50% { box-shadow: 0 0 20px var(--color-icy-cyan), inset 0 0 15px var(--color-icy-cyan); }
+  100% { box-shadow: 0 0 5px var(--color-icy-cyan), inset 0 0 5px var(--color-icy-cyan); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+@keyframes pulseGlowGold {
+  0% { box-shadow: 0 0 5px var(--color-glowing-gold), inset 0 0 5px var(--color-glowing-gold); }
+  50% { box-shadow: 0 0 20px var(--color-glowing-gold), inset 0 0 15px var(--color-glowing-gold); }
+  100% { box-shadow: 0 0 5px var(--color-glowing-gold), inset 0 0 5px var(--color-glowing-gold); }
+}
+
+.animate-pulse-glow-gold {
+  animation: pulseGlowGold 2s infinite ease-in-out;
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.5; }
+  22% { opacity: 0.1; }
+}
+
+.animate-flicker {
+  animation: flicker 4s infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 3s infinite ease-in-out;
+}
