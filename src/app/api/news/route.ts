@@ -60,7 +60,7 @@ export async function GET() {
 
     // Initialize the OpenRouter SDK.
     const openrouter = new OpenRouter({
-      bearerToken: process.env.OPENROUTER_API_KEY,
+      apiKey: process.env.OPENROUTER_API_KEY,
     });
 
     const processedData: any[] = [];
