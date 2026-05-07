@@ -93,7 +93,7 @@ Output format: JSON { "summary": "2-3 BOLD sentences", "ref_links": [{"name": ""
               chatRequest: {
                 model: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
                 messages: [{ role: "user", content: prompt }],
-                response_format: { type: "json_object" }
+                responseFormat: { type: "json_object" }
               }
             });
 
